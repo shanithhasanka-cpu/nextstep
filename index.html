@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextStep AI - Guidance after O/L and A/L</title>
+<style>
+:root{--b:#1d4ed8;--bg:#f8fafc;--t:#0f172a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;color:var(--t);background:var(--bg);line-height:1.6}
+.w{max-width:980px;margin:auto;padding:0 18px}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:56px 0 48px;text-align:center}
+header h1{margin:0 0 8px;font-size:2.2rem}header p{margin:0 auto 22px;max-width:640px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:var(--b);padding:12px 26px;border-radius:30px;font-weight:700;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:34px 0}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px #0001}.card h3{margin:.2rem 0}
+h2{text-align:center;margin:36px 0 12px}
+.chat{background:#fff;border-radius:14px;box-shadow:0 2px 14px #0002;overflow:hidden}
+iframe{display:block;width:100%;height:720px;border:0}
+.note{background:#fef9c3;border-left:5px solid #eab308;padding:14px 18px;border-radius:8px;margin:28px 0;font-size:.95rem}
+footer{text-align:center;color:#64748b;font-size:.85rem;padding:24px 0 40px}
+</style></head><body>
+<header><div class="w"><h1>🎓 NextStep AI</h1>
+<p>Free guidance for Sri Lankan students after O/L and A/L: university courses by Z-score, diplomas, NVQ, private degrees and more.</p>
+<a class="btn" href="#chat">Start chatting</a></div></header>
+<main class="w">
+<div class="steps">
+<div class="card"><h3>1. Tell us about you</h3><p>Your A/L stream, Z-score and district, or what you are interested in.</p></div>
+<div class="card"><h3>2. We check real data</h3><p>UGC Z-score cut-offs 2025/2026 and the UGC student handbook requirements.</p></div>
+<div class="card"><h3>3. Choose your path</h3><p>See courses you can enter and other good options if you miss university.</p></div>
+</div>
+<h2 id="chat">Ask NextStep AI</h2>
+<div class="chat">
+<!-- REPLACE the address below with YOUR Streamlit app link, keep ?embed=true at the end -->
+<iframe src="https://YOUR-APP-NAME.streamlit.app/?embed=true" title="NextStep AI chat" loading="lazy"></iframe>
+</div>
+<div class="note"><b>Important:</b> This is guidance, not a guarantee. Z-score cut-offs change every year. Always confirm with the University Grants Commission (UGC), the university or the institute. Please do not share your name, phone number or ID number in the chat.</div>
+</main>
+<footer>NextStep AI &middot; Student project &middot; Data: UGC Sri Lanka 2025/2026</footer>
+</body></html>
