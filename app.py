@@ -1,5 +1,5 @@
 """
-NextStep AI - web chat page (Streamlit).
+FutureWay AI - web chat page (Streamlit).
 
 Run:
     pip install -r requirements.txt
@@ -15,12 +15,19 @@ import streamlit as st
 from tools import CLAUDE_TOOLS, FUNCS, SYSTEM, TOOL_FUNCTIONS, load_env
 
 load_env()
+try:  # on Streamlit Community Cloud the keys come from "Secrets" instead of a .env file
+    for _k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "NEXTSTEP_MODEL", "NEXTSTEP_GEMINI_MODEL"):
+        if _k in st.secrets:
+            os.environ.setdefault(_k, str(st.secrets[_k]))
+except Exception:
+    pass
+MAX_QUESTIONS = int(os.environ.get("NEXTSTEP_MAX_QUESTIONS", "25"))  # per chat; protects your API quota
 CLAUDE_MODEL = os.environ.get("NEXTSTEP_MODEL", "claude-sonnet-5-6")
 GEMINI_MODEL = os.environ.get("NEXTSTEP_GEMINI_MODEL", "gemini-3.5-flash-lite")
 
-st.set_page_config(page_title="NextStep AI", page_icon="🎓", layout="centered")
+st.set_page_config(page_title="FutureWay AI", page_icon="🎓", layout="centered")
 
-WELCOME = ("Hello! I'm **NextStep AI** 🎓 I help Sri Lankan students choose what to do after **O/L** and **A/L**: "
+WELCOME = ("Hello! I'm **FutureWay AI** 🎓 I help Sri Lankan students choose what to do after **O/L** and **A/L**: "
            "university courses (using Z-score cut-offs), diplomas, NVQ, private degrees and other paths.\n\n"
            "Tell me your **A/L stream, Z-score and district**, or ask me anything about your future options.")
 EXAMPLES = [
@@ -37,12 +44,13 @@ if os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"):
     providers["Gemini"] = "gemini"
 
 with st.sidebar:
-    st.title("🎓 NextStep AI")
+    st.title("🎓 FutureWay AI")
     st.caption("Future guidance after O/L and A/L - Sri Lanka")
     if providers:
         choice = st.selectbox("AI model", list(providers)) if len(providers) > 1 else list(providers)[0]
     st.markdown("---")
     st.markdown("**Data used**\n- UGC Z-score cut-offs 2025/2026\n- UGC Student Handbook 2025/2026\n- Diplomas, NVQ, private & vocational paths")
+    st.info("Please do not type your name, phone number or ID number.")
     st.warning("This is guidance, not a guarantee. Cut-offs change every year. Always confirm with the UGC, the university or the institute.")
     if st.button("🗑️ Start a new chat"):
         for k in ("ui", "claude_msgs", "gemini_chat", "gemini_client", "provider"):
@@ -126,6 +134,9 @@ if not st.session_state["ui"]:
 typed = st.chat_input("Type your question here (English, සිංහල or தமிழ்)...")
 question = pending or typed
 
+if question and sum(r == "user" for r, _ in st.session_state["ui"]) >= MAX_QUESTIONS:
+    st.warning("You reached the question limit for this chat. Click 'Start a new chat' in the sidebar to continue.")
+    question = None
 if question:
     st.session_state["ui"].append(("user", question))
     with st.chat_message("user"):

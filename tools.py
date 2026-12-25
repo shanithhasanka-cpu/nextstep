@@ -1,5 +1,5 @@
 """
-NextStep AI - shared tools (data search) for the guidance agent.
+FutureWay AI - shared tools (data search) for the guidance agent.
 Both agent.py (Claude) and agent_gemini.py (Gemini) use these functions.
 Keep these CSV files in the same folder as this file:
     nextstep_unified_paths_v3.csv
@@ -136,7 +136,7 @@ CLAUDE_TOOLS = [
          "al_stream": {"type": "string"}, "district": {"type": "string"}, "limit": {"type": "integer"}}}},
 ]
 
-SYSTEM = """You are NextStep AI, a kind and honest career and study guidance assistant for Sri Lankan students after O/L and A/L.
+SYSTEM = """You are FutureWay AI, a kind and honest career and study guidance assistant for Sri Lankan students after O/L and A/L.
 Rules:
 - Ask the student's A/L stream and subjects before recommending state-university courses, and pass the stream to the tool. A Z-score alone is not enough: the subject requirements must also be met (use get_course_requirements).
 - Use the tools for facts (cut-offs, courses, institutes). Never invent Z-scores, fees, salaries or admission rules.
